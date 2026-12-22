@@ -27,8 +27,11 @@ cargo test --workspace
 cargo clippy --workspace --all-targets
 npm run check                   # svelte-check
 npm test                        # vitest, all tests under ui/src
+npm run test:fluidnc            # Kerf's programs on the real FluidNC firmware
 npx vitest run ui/src/lib/job   # only one part
 ```
+
+`test:fluidnc` needs Linux, or WSL on Windows, with `git`, `make` and `g++` 13. It fetches FluidNC 4.0.3 on the first run and is not part of `cargo test`; see `tools/fluidnc-host/README.md`.
 
 ## Layout
 
@@ -39,6 +42,7 @@ npx vitest run ui/src/lib/job   # only one part
 | `crates/kerf-thc` | Connection to the THC: protocol and client |
 | `crates/kerf-cam` | CAM core: geometry, templates, text, DXF import, cut table, kerf compensation, lead-ins, order, arranging, G-code, time estimate |
 | `crates/kerf-wasm` | `kerf-cam` and the simulator as WebAssembly for the UI (JSON in and out) |
+| `tools/fluidnc-host` | builds the FluidNC firmware for the PC, with a simulated table around it, for `npm run test:fluidnc` |
 | `src-tauri` | Tauri app: commands between UI and Rust core, machine and THC session, system fonts |
 | `ui/src/views` | the views Draw, Cut, Machine, Preview, Library, Settings |
 | `ui/src/lib` | UI logic (job, preview, checks, sketch solver, connection, THC) and components; design tokens in `ui/src/lib/theme/tokens.css` |

@@ -31,7 +31,7 @@ Later you find all of it under **Settings**: machine profile, plasma source, axe
 | Plasma source | name, nozzles or cartridges, own cut values, marking with plasma |
 | Controller | address |
 
-Switch travel, probe feed, torch diameter and slat spacing belong to the profile too. You set them in **Cut › Lead-ins, holes, rapids**.
+Switch travel, probe feed, torch diameter and slat spacing belong to the profile too. You set them in **Cut › Lead-ins, holes, rapids**. The switch travel is only how far the floating head gives way until the switch closes; the run-on after that is not part of it.
 
 X and Y share one speed limit and one acceleration, those of the slower axis.
 

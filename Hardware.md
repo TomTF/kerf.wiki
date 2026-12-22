@@ -16,11 +16,11 @@ The machine's config is in [`docs/fluidnc/config.yaml`](https://github.com/TomTF
 | Item | Value in the template | What Kerf needs it for |
 |---|---|---|
 | Axes | X 1500 mm (the long axis, two motors, each with its own limit switch), Y 1000 mm (the gantry), Z 100 mm. Zero at the front left as the operator stands at the long side: X+ to the right, Y+ to the back, Z+ up (right-handed, as CAD and the parts expect) | Travel check, jog limits, preview; the table shows landscape. Machine Z runs from −100 to 0, Z homes at the top |
-| Steps | X/Y 13.333 steps/mm, Z 320 steps/mm | After probing, the position lies on this grid (0.075 mm); checks and simulator calculate with it |
+| Steps | X/Y 13.333 steps/mm, Z 320 steps/mm | After probing, the position lies on this grid (0.075 mm); checks and simulator calculate with it. Also sets the slowest feed rate, about 172 mm/min here, see [Status](Status) |
 | Speed | max. X 8000, Y 10000, Z 2500 mm/min | Upper limit for the feed rate, rapid rate in the time estimate (Kerf uses 8000 for XY) |
 | Acceleration | X 400, Y 500, Z 250 mm/s², `junction_deviation_mm: 0.01` | Time estimate (Kerf uses 400 for XY) |
 | Soft limits | `soft_limits: false` | Still off in the template while not all limit switches are fitted. Kerf's programs stay within travel and also run with soft limits in the simulator |
-| Probe | `probe: pin: gpio.35:low` | `G38.2` before every pierce, float switch travel 1.5 mm (`G10 L20 P1 Z-1.5`) |
+| Probe | `probe: pin: gpio.35:low` | `G38.2` before every pierce, then back to the contact (`G53 G0 Z#5063`); float switch travel 1.5 mm (`G10 L20 P1 Z-1.5`) |
 | Plasma | `PlasmaSpindle` with `arc_ok_pin`, `arc_wait_ms: 3000`, `off_on_alarm: true` | `M3 S1000` waits for arc OK; the torch goes off on every alarm |
 | THC on/off | `user_outputs: digital0_pin: gpio.4` | `M62 P0` = THC regulates, `M63 P0` = THC holds the height |
 | Arcs | `arc_tolerance_mm: 0.002` | Kerf writes arcs so they pass the arc check |

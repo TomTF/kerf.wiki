@@ -5,7 +5,7 @@ You don't need a machine to try Kerf. The simulator (`crates/kerf-sim`) is built
 - It holds back responses like FluidNC does on `G4`, while waiting for arc OK after `M3` and while probing, and it snaps the position to the step grid after probing.
 - It has a simulated SD card and a simulated THC on `/thc`, which is coupled to torch, THC enable and Z.
 
-Not modelled: acceleration, G18/G19 arcs and G28/G30/G92. The simulator can also be started on its own (`npm run sim`, then `ws://127.0.0.1:8081/`). While it is connected, the top bar shows "Simulator · does not cut".
+Not modelled: acceleration, the run-on after a probe contact, G18/G19 arcs and G28/G30/G92. The simulator can also be started on its own (`npm run sim`, then `ws://127.0.0.1:8081/`). While it is connected, the top bar shows "Simulator · does not cut".
 
 ## Web demo
 
