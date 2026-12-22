@@ -27,11 +27,16 @@ cargo test --workspace
 cargo clippy --workspace --all-targets
 npm run check                   # svelte-check
 npm test                        # vitest, all tests under ui/src
+npm run test:e2e                # whole ways through the app, in a browser
 npm run test:fluidnc            # Kerf's programs on the real FluidNC firmware
 npx vitest run ui/src/lib/job   # only one part
 ```
 
 `test:fluidnc` needs Linux, or WSL on Windows, with `git`, `make` and `g++` 13. It fetches FluidNC 4.0.3 on the first run and is not part of `cargo test`; see `tools/fluidnc-host/README.md`.
+
+`test:e2e` drives the built web demo with its simulator (Playwright, `e2e/`): draw, plan, set up, cut, pause, stop and resume, reload, G-code and DXF files, another machine. It uses the installed Edge on Windows and Chrome elsewhere.
+
+GitHub runs all of these on every push and pull request (`.github/workflows/tests.yml`). There, clippy warnings count as errors.
 
 ## Layout
 

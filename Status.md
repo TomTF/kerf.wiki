@@ -12,7 +12,6 @@ Known, not solved yet (found with the FluidNC firmware on the PC):
 
 - **Slow feed rates run too fast.** At 13.333 steps/mm X and Y never go slower than about 172 mm/min. With the Powermax45 values this affects mild and stainless steel from 20 mm, and small holes in stainless steel from 16 mm. Finer motor steps help: the limit is about 2290 divided by the steps per mm (tried only in the firmware on the PC).
 - **Small circles run too slow.** A 14 mm hole at F3500 reaches about half its feed rate. Finer motor steps help here too.
-- **Starts from a start hole or the edge:** after probing, the torch moves up and sideways at once, and the tip drags a few millimetres over the sheet.
 
 Not in yet:
 
