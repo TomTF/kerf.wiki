@@ -1,6 +1,6 @@
 Draw a part, lay it out on the sheet, cut it. Kerf is CAD, CAM and control panel in one app, for a CNC plasma table with FluidNC.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-dark.png"><img alt="Cut: eight parts on the sheet, with pierce points and cut order" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-light.png"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-plain-dark.png"><img alt="Cut: eight parts on the sheet, with pierce points and cut order" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-plain-light.png"></picture>
 
 **[Try it in the browser](https://tomtf.github.io/kerf/)** without a machine · **[Download for Windows](https://github.com/TomTF/kerf/releases)** (early test version)
 

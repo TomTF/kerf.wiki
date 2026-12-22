@@ -1,16 +1,16 @@
 This is the machine Kerf was built for. Its values are the built-in [machine profile](Machine-profile); for another machine, choose or create your own profile.
 
 ```mermaid
-flowchart LR
-    K["Kerf<br>Windows touch laptop"] -- "Wi-Fi: job, commands, state" --> F["Corgi controller<br>FluidNC"]
-    K -- "Wi-Fi: target voltage, live values" --> T["THC<br>ESP32"]
-    F -- "steps" --> A["Axes X, Y, Z"]
+flowchart TB
+    K["Kerf on the laptop"] -- "Wi-Fi: job, state" --> F["Corgi with FluidNC"]
+    K -- "Wi-Fi: target voltage" --> T["THC"]
     F -- "torch on" --> P["Powermax 45 SYNC"]
     P -- "arc OK" --> F
     P -- "arc voltage" --> T
-    F -- "THC on or hold" --> T
-    T -- "corrects the height" --> A
-    H["Floating head<br>switch"] -- "probe" --> F
+    F -- "THC on / hold" --> T
+    F -- "steps" --> A["Axes X, Y, Z"]
+    T -- "height" --> A
+    H["Floating head switch"] -- "probe" --> F
 ```
 
 | Part | What |
