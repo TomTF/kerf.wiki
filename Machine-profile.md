@@ -6,6 +6,8 @@ The controller has to be **FluidNC**. Other controllers are not supported.
 
 On the first start Kerf asks which machine you run:
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/first-start-dark.png"><img alt="The first start: which machine do you run?" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/first-start-light.png"></picture>
+
 - **Elecrow Corgi 1500 × 1000, Powermax 45 SYNC**: the machine Kerf was built for, ready to use.
 - **Another machine with FluidNC**: asks for the plasma source next, which fills in the cut values. Then only the axes are left to enter; they start with careful example values.
 - **Load a profile from a file**.
@@ -15,6 +17,8 @@ If you used Kerf before there were profiles, it keeps the Corgi profile with you
 Later you find all of it under **Settings**: machine profile, plasma source, axes, THC and laser crosshair each have their own entry. A profile can only be changed while Kerf is disconnected and no job runs or is interrupted.
 
 ## Setting up your own machine
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/settings-axes-dark.png"><img alt="Axes: travel, speed, acceleration and steps, or taken from config.yaml" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/settings-axes-light.png"></picture>
 
 1. Choose the **plasma source**.
 2. Under **Axes**, **Take from config.yaml** reads travel, speed, acceleration, steps, junction deviation and arc OK from your FluidNC configuration. Kerf only reads the file.
@@ -48,6 +52,8 @@ You find corners, sheet shapes and references with the torch tip.
 Switch **Arc OK** off in Kerf **and** take `arc_ok_pin` out of the FluidNC `config.yaml`. Otherwise `M3` waits for a signal that never comes. Kerf then adds 0.5 s for igniting to the pierce times from a chart and to estimated ones. In your own cut values, include it yourself. The 0.5 s is an assumption; check it with a test cut.
 
 ### Plasma source
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/settings-source-dark.png"><img alt="Plasma source: four Powermax presets or another one" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/settings-source-light.png"></picture>
 
 With a preset there is nothing to enter. Cartridges, part numbers and cut values come from Hypertherm's cut charts (810500MU rev. 4):
 

@@ -1,13 +1,58 @@
-- **Sheet:** size adjustable, drag and rotate parts, identical parts as one row with ×n. **Arrange** places the parts automatically in rows with spacing and margin. This is simple row packing, not nesting of free shapes; you can always push parts around by hand.
-- **Free sheet shape:** a sheet can also be a polygon measured at the machine (see [Machine](Machine)). Arrange then places the parts inside it, with a 10 mm margin.
-- **New sheet …** asks for a rectangle, a free shape or the last shape. **More parts from this sheet** (after a job) keeps sheet, corner and angle and locks every cut area plus a safety distance; cut areas are hatched, a tap frees one, **Same parts again** places the same parts beside the cut ones.
-- **Webs** between holes and edges are checked against the sheet: at least 5 mm or the sheet thickness. A thin web holds the job and leads back to Draw.
-- **Your own cut values:** **Add cut values** in the material card adds a row for material, thickness, current and feed. It takes the place of an estimated row.
-- **Cut table** for the Powermax45, 65, 85 and 105 SYNC, mild steel, stainless steel and aluminium: feed rate, pierce height, pierce delay, cut height, kerf width, arc voltage. The values come from the Hypertherm cut charts (810500MU rev. 4, air, best-quality speed), plus the **FineCut** cartridge for thin mild and stainless steel up to 4 mm. Hypertherm calls them a starting point, so the app does too. For other plasma cutters Kerf estimates the values and says so, see [Machine profile](Machine-profile). Sheets too thick to pierce (with the Powermax45 SYNC mild steel 16–25 mm, stainless 16–20 mm, aluminium 12–16 mm) are cut with an **edge start**: every outline gets a straight lead-in from the sheet edge, the sheet is probed on that lead, and the torch fires at cut height over the edge and waits there. Holes are cut from drilled start holes (⌀ 8 mm, listed in Cut and in the program header) or left out ("outline only").
-- **Cut data page:** every value of the cut in cut order with what it does, changed values marked, **Test cut good** and reset. After a job, **How was the cut?** shows four edge pictures; the matching suggestion (for example feed +10 %) is one tap **Apply**, with undo, saved for the material.
-- **Kerf compensation** in the app; true arcs stay arcs (no G41/G42). Outer contours clockwise, holes counterclockwise.
-- **Lead-in and lead-out** as a quarter arc toward the scrap side, only at outer corners or on edges, never at inner corners. Lead-ins avoid neighboring parts.
-- **Small holes** (under 2.5 × sheet thickness): lead-in from the center, lower feed rate, THC off, overburn.
-- **Order:** holes before the outer contour, nested parts from the inside out, short travel (nearest neighbor, improved with 2-opt and Or-opt, first on straight lines, then with the rapids as they will go: round parts already cut, fewest passes over a part first, then length).
-- **Rapids round cut parts:** once an outline is cut, the part is free and can tip up. Later rapids go round it (and round slugs wider than the table slats) with the air set under Cut › "Lead-ins, holes, rapids" plus the torch radius, never closer than 2 mm, and stay on the sheet. Each detour point is its own `G0` with a comment (`(around contour 8)`). Where there is no room the rapid stays straight and the check says so.
-- If parts are too close together, no job is created, and the app says why. Below the sheet: number of pierces, cut length and time.
+Lay the parts out on the sheet, choose the material, and hand the job to the machine.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-dark.png"><img alt="The Cut view with numbers" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-light.png"></picture>
+
+| | |
+|---|---|
+| **1** | Sheet size. **New sheet …** starts a new one |
+| **2** | **Arrange** places the parts, **Paths** shows lead-ins and rapids |
+| **3** | Material, thickness and cut values |
+| **4** | The parts and how many of each |
+| **5** | Lead-ins, holes and rapids |
+| **6** | Contours, cut length and time |
+| **7** | Checks the sheet and sends the job to [Machine](Machine) |
+
+## Sheet
+
+- Drag and rotate parts by hand, or tap **Arrange**: rows with spacing and margin. It is simple row packing, not nesting of free shapes.
+- A sheet can also be a **free shape** that you measured at the machine, see [Machine](Machine#an-irregular-sheet). Arrange then keeps the parts inside it, with a 10 mm margin.
+- If parts are too close together, there is no job, and Kerf says why.
+
+### More parts from the same sheet
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-locked-dark.png"><img alt="A used sheet: cut areas are hatched, two new plates lie beside them" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-locked-light.png"></picture>
+
+After a job, **More parts from this sheet** keeps sheet, corner and angle. What was cut is hatched and locked, with a safety distance. Tap an area to free it. **Same parts again** puts the same parts beside the cut ones.
+
+## Material and cut values
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-material-dark.png"><img alt="Material and thickness with the values from the cut chart" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-material-light.png"></picture>
+
+For the Powermax45, 65, 85 and 105 SYNC the values come from Hypertherm's cut charts (810500MU rev. 4, air, best-quality speed), for mild steel, stainless steel and aluminium, and for thin steel up to 4 mm also with the **FineCut** cartridge. Hypertherm calls them a starting point, so a test cut decides. For other plasma cutters Kerf estimates the values and says so, see [Machine profile](Machine-profile#plasma-source).
+
+**Add cut values** adds a row of your own.
+
+### When the cut does not look right
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-data-dark.png"><img alt="The cut data page: every value with what it does, and four pictures of a bad edge" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-data-light.png"></picture>
+
+This page lists every value with what it does. Tap the picture that looks like your edge, and Kerf suggests one change, for example 10 % more feed. **Apply** saves it for the material, and you can undo it. The same question comes after every job.
+
+## Thick sheets
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-thick-dark.png"><img alt="20 mm steel: outlines start at the sheet edge, holes have start holes to drill" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/cut-thick-light.png"></picture>
+
+Some sheets are too thick to pierce. With the Powermax45 SYNC these are mild steel 16–25 mm, stainless steel 16–20 mm and aluminium 12–16 mm. Kerf then uses an **edge start**:
+
+- Every outline gets a straight lead-in from the sheet edge. The torch fires over the edge and waits there.
+- Holes start in a hole you drill first (⌀ 8 mm, B1, B2 … in the picture), or they are left out with **Outline only**. The machine can [mark the drill points](Machine#marking-drill-points).
+
+## How Kerf plans the paths
+
+- **Kerf:** the path runs half the kerf width outside the part. Arcs stay arcs. Outer contours run clockwise, holes counterclockwise.
+- **Lead-ins** are quarter arcs on the scrap side, at outer corners or on edges, never at inner corners. They keep clear of neighbouring parts.
+- **Start point:** where possible, an outline does not start above a neighbour that is already cut free.
+- **Small holes** (under 2.5 × the sheet thickness) start in the centre, run slower and without THC, and run a little past the start.
+- **Order:** holes before their outline, parts inside others first, then short ways.
+- **Rapids go round cut parts,** because a part that is free can tip up. Where there is no room, the rapid stays straight and the check says so.
+- **Thin webs:** a web between hole and edge needs at least 5 mm, or the sheet thickness if that is more. A thinner one holds the job. If a web is narrower than the kerf and would burn away, Kerf warns.

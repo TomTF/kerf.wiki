@@ -1,54 +1,75 @@
+Check the job in the preview, then set the machine up in four steps and start.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/machine-dark.png"><img alt="The Machine view with numbers" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/machine-light.png"></picture>
+
+| | |
+|---|---|
+| **1** | Set-up list. The next step is open, done steps fold into one line |
+| **2** | **Start**, green when all is done. Until then it names what is open and leads there |
+| **3** | The sheet with the job and the torch |
+| **4** | Position, work or machine, and **Zero one axis** |
+| **5** | Jog pad |
+| **6** | THC, inputs and console |
+| **7** | Connection and state |
+| **8** | **Pause** and **Stop**, in every view |
+
 ## Preview
 
-Before every real run you can play back the finished G-code, your own jobs as well as Fusion files: torch head, rapids, pierce points, Z profile, THC on/off, speed 1–50×, timeline with pierce marks. Automatic checks:
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/preview-play-dark.gif"><img alt="A whole job played back in the preview" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/preview-play-light.gif"></picture>
 
-- all paths within travel (with the current work zero), Z zero plausible; while Z0 is still at the top of travel (the surface not probed yet), only X/Y are checked,
-- probed before every pierce, THC off before `M5`, torch off at the end,
-- inner contours before outer contours (hint),
-- no rapid over cut parts (hint; for Kerf jobs it says there was no room to go round).
+Play back the finished G-code before you cut, jobs from Kerf as well as files from Fusion. You see torch, rapids, pierce points, height and THC, at up to 50× speed. Kerf checks:
 
-Errors block the start and take you to where they can be fixed: to the machine (work zero, Probe Z) or back to the sheet.
+- all paths within travel, and Z zero plausible (Z only once the surface is probed),
+- probed before every pierce, THC off before the torch, torch off at the end,
+- inner contours before outer ones (hint),
+- no rapid over parts already cut (hint).
 
-## Set-up and running a job
+An error blocks the start and leads to where you can fix it.
 
-The machine view is one set-up list with four steps, then **Start**. Only the next step is open; done steps fold into one line with **Again** or **Undo**.
+## The four steps
 
-1. **Home machine** (homing). **Unlock** after an alarm.
-2. **Job**: the job from Cut or a G-code file, with **View preview**.
-3. **Sheet**, with a picture of the sheet:
-   - **Rectangle**: jog to the front left corner and tap **Corner here**. **Align** takes two points on the sheet edge (at least 50 mm apart); the rotation goes into the G-code. Over 15° asks first, over 45° is refused.
-   - **Free shape**: jog the laser crosshair (without one, the torch tip) to each corner of an irregular sheet and tap **Point n here**, then **Close shape** (or come back to point 1). Crossing edges are flagged. **Use this shape** sets the work zero on its lower left corner.
-   - **Probe surface** sets Z0 on the sheet. **Trace outline** runs the job's outline at safe height, torch off (optional).
-   - **Mark drill points** (optional, only for jobs with start holes): either **plasma**, one dot per start hole with the FineCut cartridge 428926 at 9 A and 3.5 mm (Hypertherm marking chart), each point probed first; or the **laser crosshair**, which goes slowly from B1 to B2 … with the head all the way up, so you can centre-punch each one. Current, height and time per dot come from the [machine profile](Machine-profile); if neither plasma marking nor a laser crosshair is there, the point is not offered. After plasma marking the start dialog asks for the standard cartridge 428925 and the job's current. The dot dwell (0.3 s) is a first guess until it is tried on scrap.
-   - For a hole pattern the step is **Part**: **Reference here** with the laser crosshair, then trace the holes with the laser (recommended) or go on without; the surface is probed at the first hole.
-4. **Cut voltage** (only with a THC): **Set 137 V** puts the job's arc voltage on the THC. Without a THC link the step stays open, and cutting anyway asks first.
+1. **Home machine.** After an alarm there is also **Unlock only**.
+2. **Job** from Cut or from a G-code file.
+3. **Sheet.** Jog to the front left corner and tap **Corner here**, then probe the surface. Optional: **Align** takes two points on the sheet edge and turns the job to match. **Trace outline** drives round the job at safe height, torch off.
+4. **Cut voltage** (only with a THC): one tap sends the job's voltage to the THC.
 
-**Start** is green when all is done. Otherwise it names what is still open and jumps there, or it says why it is locked. Before the job runs, the set-up card asks once in plain words and names anything unusual (a skipped tour, a THC value that differs). If the same job was already cut with the same zero, it warns.
+**Start** asks once more and names anything unusual, for example a voltage that differs or a job that was already cut at the same zero.
 
-A zero counts only if it was set after homing and no run has used it since. A zero the controller still keeps from before (FluidNC stores it across power-off) shows as "old controller zero – set again". Each zero has **Undo**, which sets the old offset back with `G10 L2`, without moving.
+A zero only counts if it was set after homing and before the last run. Older ones show as "old controller zero – set again". Every zero can be undone without moving.
 
-Beside the list:
+### An irregular sheet
 
-- **Position** (work and machine) with **Zero one axis**, and the **jog pad**: tap = one step (0.1 / 1 / 10 / 100 mm), hold = continuous jog, release = jog cancel. Continuous jogs target at most the end of travel, so a lost "release" does not drive past it.
-- Tabs **Job** (large preview, one facts line, findings, laser offset state), **THC**, **Inputs** (limit switches X/Y/Z, float switch with **Test float switch**, feed hold button) and **Console**. While a job runs, the panel turns to THC on its own.
-- **Laser offset check:** a test hole on a free spot of the sheet. The torch cuts it, the laser crosshair is moved onto it, and the offset is stored with the sheet thickness. Only on the real machine.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/free-shape-dark.png"><img alt="A sheet with six corners, measured at the machine" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/free-shape-light.png"></picture>
 
-Running a job:
+Choose **Free shape** and jog the laser crosshair to each corner (without one, the torch tip). Tap **Point n here**, then **Close shape**. **Use this shape** puts the zero on its lower left corner, and Cut places the parts inside.
 
-- **Transfer:** if the controller has a readable SD card, Kerf uploads the job (deletes the old file, checks the size after upload) and starts it there. A Wi-Fi dropout then does not stop the cut. Without an SD card, Kerf streams line by line over the WebSocket, each line waits for its `ok`. That is the fallback: if the connection drops, the job ends.
-- **Run display:** preview with the current contour, contour n of m, time left, arc voltage, THC correction, feed override in 10 % steps, progress also in the status bar.
-- **Pause** says what the machine does ("torch off · axes stopped · do not move the sheet"), read from the THC; amber if the torch is still enabled, red while an arc is seen.
-- **Done:** **Next sheet, same stop** (asks for the same stop before Start), **More parts from this sheet**, **How was the cut?**, and **Keep for** *material* when the feed ran below 100 %. For hole patterns, **Next part** for a series.
-- **Interrupted** (after Stop, an alarm or a lost connection): what is kept for resuming, **Resume from contour n** or another contour, homing or unlock first if needed, and **End job …** as the only way out. Work zero and sheet rotation stay locked meanwhile, also from the console. Kerf creates the remaining job with lift, approach, modal state and the full probe and pierce sequence; for SD jobs it starts one contour earlier when in doubt. Programs with `G91` cannot be resumed this way. The stop point survives a restart.
-- **THC tab:** arc voltage, state, correction, faults. Cut voltage and the delay after piercing can be changed while the THC is off and no job runs; during a job they are shown as plain rows.
-- **Console** for special cases: `$` commands and G-code directly, with history, a command picker and an explanation of each line in the UI language. `M3` (torch on) is left out of the picker on purpose. While a job runs, the console is display only.
+### Holes in a part on the table
 
-![Connection lost while the THC still reports an arc](https://raw.githubusercontent.com/TomTF/kerf/main/docs/screenshots/connection-lost-arc.png)
+The step is called **Part** here. Put the laser crosshair on the reference, tap **Reference here** and trace the holes with the laser before you cut.
 
-## Behaviour on errors
+### Marking drill points
 
-- **Stop** sends the reset (Ctrl-X) to FluidNC. The controller halts, and the `PlasmaSpindle` switches the torch off on every alarm (`off_on_alarm: true`). **Pause** is a feed hold, **Resume** is cycle start.
-- A streamed job ends on `error:N`, on lost messages or on abort with a reset, not with a feed hold, so the torch does not keep burning.
-- **Connection lost:** Kerf reconnects (after 1, 2, 4, 8, 15 s) and takes over a running SD job; afterwards it reports whether the file was read to the end. Disconnecting during an SD job asks: **Stop job and disconnect** or **Disconnect, job keeps running**. Kerf only reports "stopped" if the reset really went out.
-- Reloading the window (F5, Ctrl+R) is blocked in the app, so a running job does not drop out of sight.
-- **Arc alarm:** if the THC reports an arc (or reported one last) while the machine cannot be reached (connection gone or no message for 5 s), every view shows a red bar "THC reports arc ON – hit the E-stop at the machine". Shorter gaps of 3–5 s are only yellow; they happen on Wi-Fi while cutting.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/drills-dark.png"><img alt="Drill points B1 to B6 on the sheet" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/drills-light.png"></picture>
+
+For [thick sheets](Cut#thick-sheets) the machine can show where to drill:
+
+- **Laser crosshair:** goes slowly from point to point with the head all the way up, and you centre-punch each one.
+- **Plasma:** one dot per hole with the FineCut cartridge at 9 A. Start then asks for the standard cartridge again. The dwell of 0.3 s is a first guess, so try it on scrap.
+
+## Jogging
+
+Tap for one step (0.1, 1, 10 or 100 mm), hold to keep moving. A held key goes to the end of travel at most, so a lost release does not run past it.
+
+## Laser crosshair offset
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/laser-check-dark.png"><img alt="The offset check: the hole lay 0.8 mm beside the expected place" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/laser-check-light.png"></picture>
+
+The crosshair sits beside the torch, and Kerf has to know how far. **Check offset** cuts a small hole on a free spot. You move the crosshair onto its centre, and Kerf stores the difference with the sheet thickness.
+
+## THC, inputs and console
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/console-dark.png"><img alt="The console explains a command before you send it" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/console-light.png"></picture>
+
+- **THC:** voltage, state, correction, faults. Target voltage and delay can be changed while no job runs.
+- **Inputs:** limit switches, float switch with a test, feed hold button.
+- **Console:** `$` commands and G-code, with history, a list of commands and an explanation of each line. `M3` (torch on) is left out of the list on purpose. While a job runs, the console only shows messages.

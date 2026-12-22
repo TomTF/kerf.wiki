@@ -1,6 +1,8 @@
 Kerf has been tested against the built-in simulator, with the real FluidNC firmware on the PC, and on the Corgi controller without mechanics attached (connection, status, commands, read only). **Nothing has been cut on a fully built machine yet.** The cut table holds Hypertherm's values from the cut charts; none of them has been checked with a test cut on this machine.
 
-Checked only on the PC, still open on the real controller:
+## Still open on the real controller
+
+Checked only on the PC so far:
 
 - upload to the SD card and `$SD/Delete` on real FluidNC,
 - the height after probing and the switch travel of the floating head: right in the firmware on the PC, not yet measured on a machine,
@@ -8,12 +10,15 @@ Checked only on the PC, still open on the real controller:
 - machine profiles for other machines: tried in the simulator only,
 - the laser crosshair: module, mount and offset check (test hole) are not tried on the machine yet.
 
-Known, not solved yet (found with the FluidNC firmware on the PC):
+## Known, not solved yet
+
+Found with the FluidNC firmware on the PC:
 
 - **Slow feed rates run too fast.** At 13.333 steps/mm X and Y never go slower than about 172 mm/min. With the Powermax45 values this affects mild and stainless steel from 20 mm, and small holes in stainless steel from 16 mm. Finer motor steps help: the limit is about 2290 divided by the steps per mm (tried only in the firmware on the PC).
-- **Small circles run too slow.** A 14 mm hole at F3500 reaches about half its feed rate. Finer motor steps help here too.
+- **Small circles run too slow.** A 14 mm hole at F3500 reaches about half its feed rate. Finer motor steps help here too, and so do two settings in FluidNC: with `arc_tolerance_mm: 0.01` and `junction_deviation_mm: 0.02` the same hole ran at 3100 instead of 1735 mm/min, just as accurate. Tried only in the firmware on the PC; the template keeps its values until it is tried on the machine.
+- **The preview of a resumed job shows the first way straight.** The way round the cut parts is only laid at the start.
 
-Not in yet:
+## Not in yet
 
 - Onshape integration (until then DXF export from Onshape),
 - SVG import,
@@ -21,4 +26,4 @@ Not in yet:
 - saving and reusing remnant sheets,
 - in the sketch: snapping to line midpoints and mirroring,
 - library as a file in the data folder (today in the UI's storage),
-- light theme, Linux and Android tablet.
+- Linux and Android tablet.

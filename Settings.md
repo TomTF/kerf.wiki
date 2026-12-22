@@ -1,11 +1,22 @@
-The gear at the foot of the rail opens **Settings**, reachable connected or not. On the left are the topics with what is set now, on the right the one you chose:
+**Settings** is at the foot of the rail, connected or not. On the left are the topics with what is set now.
 
-- **Connection:** simulator or controller, the controller's address, **Search network**, **Connect**. Connecting never moves the machine and sends no `$X`, no reset and no feed hold.
-- **Machine profile:** which machine Kerf works for, its name, a new one or a copy, profiles as files.
-- **Plasma source:** the plasma cutter with its cartridges or nozzles, arc OK, marking with plasma.
-- **Axes:** travel, speed, acceleration and jog speeds, by hand or from FluidNC's `config.yaml`.
-- **THC:** whether there is one, its address and its output. The THC connects together with the machine.
-- **Laser crosshair:** whether there is one, the offset X/Y between torch and crosshair, with **Check offset** (the test hole).
-- **Language:** Deutsch or English.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/settings-dark.png"><img alt="Settings with the three choices for the appearance" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/settings-light.png"></picture>
 
-Everything from the machine profile to the laser crosshair belongs to the machine in use, see [Machine profile](Machine-profile). While connected, most of it is locked.
+| Topic | What you set |
+|---|---|
+| **Connection** | simulator or controller, its address, **Search network**. Connecting never moves the machine and sends no unlock, reset or feed hold |
+| **Machine profile** | which machine Kerf works for; new, copy, save or load as a file |
+| **Plasma source** | plasma cutter with cartridges or nozzles, arc OK, marking with plasma |
+| **Axes** | travel, speed, acceleration, jog speeds; by hand or from FluidNC's `config.yaml` |
+| **THC** | whether there is one, its address and output. It connects together with the machine |
+| **Laser crosshair** | whether there is one, the offset to the torch, **Check offset** |
+| **Appearance** | dark, light, or as the system |
+| **Language** | Deutsch or English |
+
+Everything from machine profile to laser crosshair belongs to the machine in use, see [Machine profile](Machine-profile). While connected, most of it is locked.
+
+## Appearance
+
+**Dark** is for a dark workshop, **Light** for daylight. **As the system** follows Windows. Kerf starts dark until you choose. It changes at once, also while a job runs.
+
+In both, a colour means the same: blue is what to do next, orange the torch, green ready, yellow something to look at, red a fault or Stop, violet the simulator, magenta the laser.

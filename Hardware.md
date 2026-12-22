@@ -1,5 +1,18 @@
 This is the machine Kerf was built for. Its values are the built-in [machine profile](Machine-profile); for another machine, choose or create your own profile.
 
+```mermaid
+flowchart LR
+    K["Kerf<br>Windows touch laptop"] -- "Wi-Fi: job, commands, state" --> F["Corgi controller<br>FluidNC"]
+    K -- "Wi-Fi: target voltage, live values" --> T["THC<br>ESP32"]
+    F -- "steps" --> A["Axes X, Y, Z"]
+    F -- "torch on" --> P["Powermax 45 SYNC"]
+    P -- "arc OK" --> F
+    P -- "arc voltage" --> T
+    F -- "THC on or hold" --> T
+    T -- "corrects the height" --> A
+    H["Floating head<br>switch"] -- "probe" --> F
+```
+
 | Part | What |
 |---|---|
 | Controller | Elecrow Corgi (ESP32) with FluidNC v4.0.3, on Wi-Fi |

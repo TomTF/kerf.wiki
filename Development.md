@@ -34,7 +34,17 @@ npx vitest run ui/src/lib/job   # only one part
 
 `test:fluidnc` needs Linux, or WSL on Windows, with `git`, `make` and `g++` 13. It fetches FluidNC 4.0.3 on the first run and is not part of `cargo test`; see `tools/fluidnc-host/README.md`.
 
-`test:e2e` drives the built web demo with its simulator (Playwright, `e2e/`): draw, plan, set up, cut, pause, stop and resume, reload, G-code and DXF files, another machine. It uses the installed Edge on Windows and Chrome elsewhere.
+`test:e2e` drives the built web demo with its simulator (Playwright, `e2e/`): draw, plan, set up, cut, pause, stop and resume, reload, G-code and DXF files, another machine, light and dark. It uses the installed Edge on Windows and Chrome elsewhere.
+
+### Random jobs
+
+Two tests make up jobs, parts inside parts, turned, on odd sheets, and follow each program from start to end. The usual runs are short. For more:
+
+```powershell
+$env:KERF_SEEDS = "1000..3000"; cargo test --release -p kerf-cam --test gcode_audit
+```
+
+`KERF_SEEDS` also works for `--test fluidnc_firmware -- --ignored`. For the jobs the UI makes on the firmware (turned, resumed, with probes put in), `KERF_RANDOM` sets how many.
 
 GitHub runs all of these on every push and pull request (`.github/workflows/tests.yml`). There, clippy warnings count as errors.
 
@@ -50,7 +60,20 @@ GitHub runs all of these on every push and pull request (`.github/workflows/test
 | `tools/fluidnc-host` | builds the FluidNC firmware for the PC, with a simulated table around it, for `npm run test:fluidnc` |
 | `src-tauri` | Tauri app: commands between UI and Rust core, machine and THC session, system fonts |
 | `ui/src/views` | the views Draw, Cut, Machine, Preview, Library, Settings |
-| `ui/src/lib` | UI logic (job, preview, checks, sketch solver, connection, THC) and components; design tokens in `ui/src/lib/theme/tokens.css` |
+| `ui/src/lib` | UI logic (job, preview, checks, sketch solver, connection, THC) and components; themes in `ui/src/lib/theme` |
 | `assets` | app icon |
 | `ui/src/lib/profile` | machine profile: format, templates, switching; plasma sources with their cut charts in `sources` |
 | `docs` | screenshots and the FluidNC config as a template |
+
+## Themes
+
+All colours are in `ui/src/lib/theme/themes.css`, one block per theme with the same roles, such as `--button`, `--field` or `--warn-fill`. Components use only roles, and a test fails if one has a colour of its own.
+
+To add a theme:
+
+1. a block in `themes.css`,
+2. a line in `THEMES` in `themes.ts`,
+3. its name under `settings.theme.names` in `de.ts` and `en.ts`,
+4. for a light one, its colours for the start screen in `index.html`.
+
+Its tile in the settings comes by itself. `themes.test.ts` checks that every role is there and readable.
