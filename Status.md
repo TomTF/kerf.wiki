@@ -12,6 +12,8 @@ Checked only on the PC so far:
 
 The page for the phone has been tried by hand with a real phone. How different phones behave, and the page on the home screen, has not been compared.
 
+Dictation has been tried by hand with spoken words, in Kerf and on a phone.
+
 The AI support is tested against a stand-in server and has been tried by hand with a real provider. How well the different models draw has not been compared, and how well they read a photo of a hand sketch has not been tested yet.
 
 ## Known, not solved yet

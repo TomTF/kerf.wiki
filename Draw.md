@@ -39,10 +39,12 @@ An animal, a leaf or another shape without sizes of its own comes as a [free con
 **From the phone:** tap **From phone** and scan the QR code with the phone's camera. It opens a page that Kerf itself serves in your Wi-Fi: no app, no account, no other server.
 
 1. If Windows asks about access to the network, choose **Allow**. If it was declined once, Windows does not ask again: allow Kerf under Windows Security › Firewall › Allow an app through firewall. Phone and computer have to be on the same Wi-Fi, not the guest network.
-2. On the phone take a photo or choose a picture, add words if you like, and tap **Send**. Words alone work too, spoken with the keyboard's microphone for example.
+2. On the phone take a photo or choose a picture, add words if you like, and tap **Send**. Words alone work too. To dictate, use the microphone on the phone's keyboard.
 3. The photo lies in **Describe the part**. If you are somewhere else in Kerf, it only says that a photo is there. A dot at **Draw** stays until it is dealt with. It never replaces another photo by itself and disturbs no job.
 
 Put the page on the phone's home screen, then the QR code is not needed again. If the computer gets another address in the network, scan it anew.
+
+**Dictate:** with a microphone connected, a text field here has a microphone in its corner. It opens the voice typing of Windows (as Windows key + H does), tapping again ends it. Windows sends what you say to Microsoft to recognise it; Kerf does not listen itself. Without a microphone there is no button.
 
 [**Examples**](AI-examples) show what to write and what comes of it.
 
