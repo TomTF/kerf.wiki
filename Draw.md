@@ -29,6 +29,13 @@ Only with [AI support](Settings#ai-support) switched on. With nothing selected, 
 
 An animal, a leaf or another shape without sizes of its own comes as a [free contour](#free-contours).
 
+**With a photo:** add a picture of your hand sketch, with words or without. Choose the file, drag it into the window or paste it with Ctrl+V; JPG and PNG work.
+
+- The sizes read from the photo stand together as numbers. Compare them with the photo: a tap on a number lights up its place in the drawing, a tap on the photo shows it large.
+- **Wrong …** puts a misread size right, and the part is drawn again. That is one more request.
+- To tick is only what the drawing does not show, or what the model assumed. **Kerf cannot notice a size that was misread and drawn just as wrong**, only the comparison with the photo does.
+- Not every model takes photos. Kerf says so if yours does not.
+
 [**Examples**](AI-examples) show what to write and what comes of it.
 
 The model can be wrong. Kerf only takes what can be cut: one closed part, no cutouts over the edge or over each other.

@@ -41,6 +41,15 @@ Nobody can check an animal size by size, so the outline is one row: look at the 
 - The model draws from memory and does not see its own drawing. Expect to correct it, or ask for one change at a time: "legs thicker", "tail shorter".
 - Thin places burn away. Keep legs, ears and tails wider than the web you would leave between two holes.
 
+## A photo of your sketch
+
+Draw the part by hand with its sizes and add the photo. Words are only needed for what the sketch does not say, such as "holes for M8".
+
+- Write the sizes large and clear, with a dark pen on white paper.
+- Photograph from straight above, in good light, the whole sheet in the picture.
+- Write a size at every edge that matters. What is missing, the model asks for or assumes.
+- Compare the numbers under **Read from the photo** before you apply.
+
 ## More wordings
 
 These are some of the 20 **sample parts** in Settings, with which you can test your model.

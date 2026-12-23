@@ -10,7 +10,7 @@ Checked only on the PC so far:
 - machine profiles for other machines: tried in the simulator only,
 - the laser crosshair: module, mount and offset check (test hole) are not tried on the machine yet.
 
-The AI support is tested against a stand-in server and has been tried by hand with a real provider. How well the different models draw has not been compared.
+The AI support is tested against a stand-in server and has been tried by hand with a real provider. How well the different models draw has not been compared, and how well they read a photo of a hand sketch has not been tested yet.
 
 ## Known, not solved yet
 
