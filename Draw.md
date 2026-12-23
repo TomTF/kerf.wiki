@@ -10,17 +10,15 @@ Rectangle with corner radius, plate with holes, disc, ring, flange with bolt cir
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-sketch-dark.png"><img alt="A gusset in the sketch with one size still open" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-sketch-light.png"></picture>
 
-The tools stand in the rail beside the drawing: select, line, rectangle, circle, arc through three points, **Dimension** and **Several**. Points snap to each other and to the grid.
+The tools stand in the rail beside the drawing: select, line, rectangle, circle, arc through three points, [**Contour**](#free-contours), **Dimension** and **Several**. Points snap to each other and to the grid.
 
 - **Sizes:** length, diameter, radius, angle, distance. With **Dimension**, tap an element twice for its own size, or two elements for the size between them.
 - **Constraints:** horizontal, vertical, equal, parallel, perpendicular, tangent.
 - **Dashed lines are not fully defined yet.** The note above the drawing names the open size or the open outline and leads to it.
+- **Many sizes:** from 25 on, only the overall width and height stand at the drawing. Tap an element for its own.
 - Undo and redo.
 
 ### Describe the part
-
-> [!NOTE]
-> AI support is newer than version 0.1.0-alpha.6. Until the next version it is only in the source code, not in the installer.
 
 Only with [AI support](Settings#ai-support) switched on. With nothing selected, tap **Describe the part** on the right and write it as you would say it: "Flange 350, bore 100, 8 holes for M24 on bolt circle 240, leave out the hole at the upper right".
 
@@ -29,7 +27,27 @@ Only with [AI support](Settings#ai-support) switched on. With nothing selected, 
 - **Change something** takes a change in words: "holes 14 instead of 11".
 - **Apply** opens once everything is ticked. The proposal then is an ordinary sketch with sizes. It replaces the one before; undo brings that back.
 
+An animal, a leaf or another shape without sizes of its own comes as a [free contour](#free-contours).
+
+[**Examples**](AI-examples) show what to write and what comes of it.
+
 The model can be wrong. Kerf only takes what can be cut: one closed part, no cutouts over the edge or over each other.
+
+### Free contours
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-contour-dark.png"><img alt="A horse as a free contour, one of its corners selected" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-contour-light.png"></picture>
+
+For shapes nobody would describe by lengths and angles. A free contour is held by its corners alone: moving one changes the outline around it and nothing else, and no size is ever open.
+
+- **Draw one:** the tool **Contour**, corner by corner. The first corner closes it.
+- **From a sketch:** select a closed outline and tap **Turn into free contour**. The outline stays as it is; its sizes and constraints go.
+- **Change a corner:** drag it, or tap it and type its radius and place.
+- **Soft corner:** as round as there is room, also after moving it. **Round corners softly** does this for the whole contour. Tips between round corners stay sharp; width and height stay.
+- **Add a corner:** tap the outline between two corners, then **Add corner here**.
+- **Overall size:** type the width or the height, and the contour grows or shrinks as a whole. Holes in it stay as they are.
+- **Holes in it** are placed by their middle, from the left and the bottom of the contour.
+
+If a contour crosses itself or a hole, Kerf says so and does not put it on the sheet.
 
 ## Patterns
 

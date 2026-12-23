@@ -2,6 +2,7 @@
 
 **Using Kerf**
 - [Draw](Draw)
+- [AI examples](AI-examples)
 - [Cut](Cut)
 - [Machine](Machine)
 - [Running a job](Running-a-job)
