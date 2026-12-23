@@ -47,9 +47,6 @@ As single letters, or as a sign: a plate with the text cut out, where bridges ho
 
 Closed outlines become parts, outlines inside them become holes. With several parts in one file, tick the ones you want. They are numbered row by row from the bottom left.
 
-> [!NOTE]
-> SVG is newer than version 0.1.0-alpha.5. Until the next version it is only in the source code, not in the installer or the web demo. There the tab is still called **DXF file**.
-
 ### DXF
 
 Kerf reads lines, circles, arcs, polylines with arcs, splines and ellipses. The unit comes from the file (`$INSUNITS`); without one, the numbers count as mm. Gaps up to 0.1 mm are closed. Open contours and things Kerf does not read (text, dimensions) are listed.
