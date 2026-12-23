@@ -18,6 +18,9 @@ Everything from machine profile to laser crosshair belongs to the machine in use
 
 ## AI support
 
+> [!NOTE]
+> AI support is newer than version 0.1.0-alpha.6. Until the next version it is only in the source code, not in the installer.
+
 Draws proposals from your description, see [Describe the part](Draw#describe-the-part). It never moves the machine and has no access to it.
 
 **Off** means off: nothing of it shows anywhere but this line, and nothing is sent to anyone.

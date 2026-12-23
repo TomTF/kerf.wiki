@@ -19,6 +19,9 @@ The tools stand in the rail beside the drawing: select, line, rectangle, circle,
 
 ### Describe the part
 
+> [!NOTE]
+> AI support is newer than version 0.1.0-alpha.6. Until the next version it is only in the source code, not in the installer.
+
 Only with [AI support](Settings#ai-support) switched on. With nothing selected, tap **Describe the part** on the right and write it as you would say it: "Flange 350, bore 100, 8 holes for M24 on bolt circle 240, leave out the hole at the upper right".
 
 - If a size is missing, Kerf **asks back** instead of guessing.

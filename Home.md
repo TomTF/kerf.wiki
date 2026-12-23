@@ -21,11 +21,11 @@ Draw a part, lay it out on the sheet, cut it. Kerf is CAD, CAM and control panel
 
 | Using Kerf | |
 |---|---|
-| [Draw](Draw) | templates, sketch, patterns, text, DXF and SVG, library |
+| [Draw](Draw) | templates, sketch, describing a part in words, patterns, text, DXF and SVG, library |
 | [Cut](Cut) | sheet, cut values, lead-ins, order |
 | [Machine](Machine) | preview, set-up, jogging, laser crosshair |
 | [Running a job](Running-a-job) | display, pause, resume, faults |
-| [Settings](Settings) | connection, equipment, appearance, language |
+| [Settings](Settings) | connection, equipment, appearance, language, AI support |
 | [Machine profile](Machine-profile) | Kerf on your own machine |
 
 | Background | |

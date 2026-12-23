@@ -18,6 +18,7 @@ Not modelled: acceleration, the run-on after a probe contact, G18/G19 arcs and G
 - Drawing, the sheet layout, the CAM with its preview and the G-code are the real ones; the CAM core runs as WebAssembly in the browser.
 - The machine is the same simulator as in the app (`kerf-sim` and its THC as WebAssembly, driven by `ui/src/lib/backend/sim.ts`). It has no SD card.
 - It cannot reach a real machine: for that you need the desktop app.
+- [AI support](Settings#ai-support) is not in it.
 - Text parts need a font file (TTF or OTF): a web page cannot read the fonts installed in Windows.
 - On the first visit it asks for the machine. **Elecrow Corgi** is ready to use.
 - Light and dark work there as in the app, under **Settings › Appearance**.
