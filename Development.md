@@ -56,6 +56,7 @@ GitHub runs all of these on every push and pull request (`.github/workflows/test
 | `crates/kerf-sim` | FluidNC simulator with SD card and THC simulator; without the feature `server` only the simulated devices, for the browser |
 | `crates/kerf-thc` | Connection to the THC: protocol and client |
 | `crates/kerf-cam` | CAM core: geometry, templates, text, DXF and SVG import, cut table, kerf compensation, lead-ins, order, arranging, G-code, time estimate |
+| `crates/kerf-phone` | The page for the phone: serves it in the own network, takes photos and words |
 | `crates/kerf-ai` | Requests to the AI providers: address, key, model list, one question with a fixed answer form |
 | `crates/kerf-wasm` | `kerf-cam` and the simulator as WebAssembly for the UI (JSON in and out) |
 | `tools/fluidnc-host` | builds the FluidNC firmware for the PC, with a simulated table around it, for `npm run test:fluidnc` |

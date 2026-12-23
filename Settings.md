@@ -30,6 +30,8 @@ Draws proposals from your description, see [Describe the part](Draw#describe-the
 
 What is sent: your description, your answers to questions, a photo if you add one, and for a change the proposal so far. Never your own sketch, other files or the machine profile. A photo is made smaller and written anew first, so the place and time a phone stores in it are not sent.
 
+**Phone:** shows once a phone is paired, see [Describe the part](Draw#describe-the-part). **Unpair** makes its QR code and its page useless. Kerf serves the page only to devices in your own network, only with the key from the QR code, and only while the AI support is on. It takes pictures and words, nothing else, and has no way to the machine. The way through your Wi-Fi is not encrypted.
+
 A stored key can be removed while the support is off, too. It stays valid at the provider until you delete it there.
 
 ## Appearance
