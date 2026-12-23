@@ -21,7 +21,7 @@ Found with the FluidNC firmware on the PC:
 ## Not in yet
 
 - Onshape integration (until then DXF export from Onshape),
-- SVG import,
+- DXF files in inches that do not state their unit (they count as mm),
 - moving the lead-in start point by finger,
 - saving and reusing remnant sheets,
 - in the sketch: snapping to line midpoints and mirroring,

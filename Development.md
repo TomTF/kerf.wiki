@@ -34,7 +34,7 @@ npx vitest run ui/src/lib/job   # only one part
 
 `test:fluidnc` needs Linux, or WSL on Windows, with `git`, `make` and `g++` 13. It fetches FluidNC 4.0.3 on the first run and is not part of `cargo test`; see `tools/fluidnc-host/README.md`.
 
-`test:e2e` drives the built web demo with its simulator (Playwright, `e2e/`): draw, plan, set up, cut, pause, stop and resume, reload, G-code and DXF files, another machine, light and dark. It uses the installed Edge on Windows and Chrome elsewhere.
+`test:e2e` drives the built web demo with its simulator (Playwright, `e2e/`): draw, plan, set up, cut, pause, stop and resume, reload, G-code, DXF and SVG files, another machine, light and dark. It uses the installed Edge on Windows and Chrome elsewhere.
 
 ### Random jobs
 
@@ -55,7 +55,7 @@ GitHub runs all of these on every push and pull request (`.github/workflows/test
 | `crates/kerf-fluidnc` | FluidNC protocol: status reports, messages, WebSocket connection, job streaming, HTTP commands, SD upload, device search |
 | `crates/kerf-sim` | FluidNC simulator with SD card and THC simulator; without the feature `server` only the simulated devices, for the browser |
 | `crates/kerf-thc` | Connection to the THC: protocol and client |
-| `crates/kerf-cam` | CAM core: geometry, templates, text, DXF import, cut table, kerf compensation, lead-ins, order, arranging, G-code, time estimate |
+| `crates/kerf-cam` | CAM core: geometry, templates, text, DXF and SVG import, cut table, kerf compensation, lead-ins, order, arranging, G-code, time estimate |
 | `crates/kerf-wasm` | `kerf-cam` and the simulator as WebAssembly for the UI (JSON in and out) |
 | `tools/fluidnc-host` | builds the FluidNC firmware for the PC, with a simulated table around it, for `npm run test:fluidnc` |
 | `src-tauri` | Tauri app: commands between UI and Rust core, machine and THC session, system fonts |

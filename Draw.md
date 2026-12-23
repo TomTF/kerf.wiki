@@ -1,4 +1,4 @@
-There are four ways to a part: **Template**, **Sketch**, **Text** and **DXF file**. Name, quantity, the library (folder symbol) and **Add to sheet** stand at the foot of the right column in each of them.
+There are four ways to a part: **Template**, **Sketch**, **Text** and **File**. Name, quantity, the library (folder symbol) and **Add to sheet** stand at the foot of the right column in each of them.
 
 ## Templates
 
@@ -41,14 +41,38 @@ With **Cutting: Holes only** you draw holes for a part that already lies on the 
 
 As single letters, or as a sign: a plate with the text cut out, where bridges hold the inner shapes of letters such as "A" and "O". Kerf warns about letters too close together, inner shapes too small and bridges too narrow. It uses the fonts installed in Windows or your own TTF or OTF file; in the browser only a file.
 
-## DXF file
+## File: DXF or SVG
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-dxf-dark.png"><img alt="A plate with a hole read from a DXF file" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-dxf-light.png"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-file-dark.png"><img alt="A drawing with twelve parts, ten of them ticked" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-file-light.png"></picture>
 
-Kerf reads lines, circles, arcs, polylines with arcs, splines and ellipses. The unit comes from the file (`$INSUNITS`). Gaps up to 0.1 mm are closed and holes are found. Open contours and things Kerf does not read (text, dimensions) are listed.
+Closed outlines become parts, outlines inside them become holes. With several parts in one file, tick the ones you want. They are numbered row by row from the bottom left.
+
+> [!NOTE]
+> SVG is newer than version 0.1.0-alpha.5. Until the next version it is only in the source code, not in the installer or the web demo. There the tab is still called **DXF file**.
+
+### DXF
+
+Kerf reads lines, circles, arcs, polylines with arcs, splines and ellipses. The unit comes from the file (`$INSUNITS`); without one, the numbers count as mm. Gaps up to 0.1 mm are closed. Open contours and things Kerf does not read (text, dimensions) are listed.
 
 From Onshape, export the face as DXF.
 
+### SVG
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-size-dark.png"><img alt="Kerf asks which of two sizes is right" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-size-light.png"></picture>
+
+**Size.** If the file states a size in mm, cm, inches or points, Kerf takes it. Many SVG files do not. Then Kerf asks **Which size is right?** and offers both readings: 96 pixels per inch, as in a browser, or the numbers in the file as mm. For another size, tap **Width** or **Height** of the whole drawing and the other one follows.
+
+**What gets cut.** The outlines of the shapes, not the width of their lines:
+
+| In the file | In Kerf |
+|---|---|
+| Shape inside another one | a hole, whatever its color |
+| Filled shapes that overlap or share an edge | one part |
+| Plain lines that cross | the smaller shape is left out, with a note |
+| Text, pictures, hidden elements | not cut, a note names them |
+
+To cut text from an SVG, turn it into paths in your drawing program first, or write it in Kerf under [Text](#text).
+
 ## Library
 
-Save parts under a name and put them on a sheet later, with a quantity. Parts from templates, sketches and text can still be edited.
+Save parts under a name and put them on a sheet later, with a quantity. Parts from templates, sketches and text can still be edited; for a part from a DXF or SVG file, open the file again.
