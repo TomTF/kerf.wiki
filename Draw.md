@@ -17,6 +17,17 @@ The tools stand in the rail beside the drawing: select, line, rectangle, circle,
 - **Dashed lines are not fully defined yet.** The note above the drawing names the open size or the open outline and leads to it.
 - Undo and redo.
 
+### Describe the part
+
+Only with [AI support](Settings#ai-support) switched on. With nothing selected, tap **Describe the part** on the right and write it as you would say it: "Flange 350, bore 100, 8 holes for M24 on bolt circle 240, leave out the hole at the upper right".
+
+- If a size is missing, Kerf **asks back** instead of guessing.
+- The **proposal** takes the place of the sketch on the canvas, but is not in it yet. On the right is what to check: everything the model decided itself, and every size Kerf does not find in your words. Tick each row, or change the size there.
+- **Change something** takes a change in words: "holes 14 instead of 11".
+- **Apply** opens once everything is ticked. The proposal then is an ordinary sketch with sizes. It replaces the one before; undo brings that back.
+
+The model can be wrong. Kerf only takes what can be cut: one closed part, no cutouts over the edge or over each other.
+
 ## Patterns
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-pattern-dark.png"><img alt="A bolt circle of eight holes with one left out" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-pattern-light.png"></picture>
