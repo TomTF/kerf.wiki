@@ -56,6 +56,8 @@ For [thick sheets](Cut#thick-sheets) the machine can show where to drill:
 - **Laser crosshair:** goes slowly from point to point with the head all the way up, and you centre-punch each one.
 - **Plasma:** one dot per hole with the FineCut cartridge at 9 A. Start then asks for the standard cartridge again. The dwell of 0.3 s is a first guess, so try it on scrap.
 
+Points for [bending](Draw#bent-sheet-laid-flat) are set the same way, with **Mark bend points**. Do it before you cut. If some are missing, the question at the start says so.
+
 ## Jogging
 
 Tap for one step (0.1, 1, 10 or 100 mm), hold to keep moving. A held key goes to the end of travel at most, so a lost release does not run past it.

@@ -75,4 +75,4 @@ These are some of the 20 **sample parts** in Settings, with which you can test y
 
 ## What it cannot do
 
-Bends, countersinks, engraving and welded parts: Kerf names them as not drawn. For lettering use [Text](Draw#text), and for a finished drawing [File](Draw#file-dxf-or-svg).
+Bends, countersinks, engraving and welded parts: Kerf names them as not drawn. A bent part comes from a [3D model](Draw#bent-sheet-laid-flat). For lettering use [Text](Draw#text), and for a finished drawing [File](Draw#file-dxf-or-svg).

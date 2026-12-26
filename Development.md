@@ -34,7 +34,7 @@ npx vitest run ui/src/lib/job   # only one part
 
 `test:fluidnc` needs Linux, or WSL on Windows, with `git`, `make` and `g++` 13. It fetches FluidNC 4.0.3 on the first run and is not part of `cargo test`; see `tools/fluidnc-host/README.md`.
 
-`test:e2e` drives the built web demo with its simulator (Playwright, `e2e/`): draw, plan, set up, cut, pause, stop and resume, reload, G-code, DXF and SVG files, another machine, light and dark. It uses the installed Edge on Windows and Chrome elsewhere.
+`test:e2e` drives the built web demo with its simulator (Playwright, `e2e/`): draw, plan, set up, cut, pause, stop and resume, reload, G-code, DXF, SVG and STEP files, parts from a stand-in for Onshape, another machine, light and dark. It uses the installed Edge on Windows and Chrome elsewhere.
 
 ### Random jobs
 
@@ -55,7 +55,9 @@ GitHub runs all of these on every push and pull request (`.github/workflows/test
 | `crates/kerf-fluidnc` | FluidNC protocol: status reports, messages, WebSocket connection, job streaming, HTTP commands, SD upload, device search |
 | `crates/kerf-sim` | FluidNC simulator with SD card and THC simulator; without the feature `server` only the simulated devices, for the browser |
 | `crates/kerf-thc` | Connection to the THC: protocol and client |
-| `crates/kerf-cam` | CAM core: geometry, templates, text, DXF and SVG import, cut table, kerf compensation, lead-ins, order, arranging, G-code, time estimate |
+| `crates/kerf-cam` | CAM core: geometry, templates, text, DXF and SVG import and repair, faces, outlines and flat patterns of 3D models, cut table, kerf compensation, lead-ins, order, arranging, G-code, time estimate |
+| `crates/kerf-step` | Reads STEP files into the model of `kerf-cam` |
+| `crates/kerf-onshape` | Fetches documents, parts and sketches from Onshape into the same model |
 | `crates/kerf-phone` | The page for the phone: serves it in the own network, takes photos and words |
 | `crates/kerf-ai` | Requests to the AI providers: address, key, model list, one question with a fixed answer form |
 | `crates/kerf-wasm` | `kerf-cam` and the simulator as WebAssembly for the UI (JSON in and out) |
@@ -75,7 +77,18 @@ To add a theme:
 
 1. a block in `themes.css`,
 2. a line in `THEMES` in `themes.ts`,
-3. its name under `settings.theme.names` in `de.ts` and `en.ts`,
+3. its name under `settings.theme.names` in `index.ts` of each language,
 4. for a light one, its colours for the start screen in `index.html`.
 
 Its tile in the settings comes by itself. `themes.test.ts` checks that every role is there and readable.
+
+## Languages
+
+Each language has a folder of its own in `ui/src/lib/i18n` and a line in `languages.ts`.
+
+```powershell
+npm run language -- new fr Français   # a new one, as a copy to translate
+npm run language -- check fr          # shows what is missing
+```
+
+What is missing shows in English.

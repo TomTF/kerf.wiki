@@ -9,12 +9,37 @@
 | **Plasma source** | plasma cutter with cartridges or nozzles, arc OK, marking with plasma |
 | **Axes** | travel, speed, acceleration, jog speeds; by hand or from FluidNC's `config.yaml` |
 | **THC** | whether there is one, its address and output. It connects together with the machine |
+| **Probing** | the switch travel of the floating head, [ohmic sensing](#probing), a test |
 | **Laser crosshair** | whether there is one, the offset to the torch, **Check offset** |
 | **Appearance** | dark, light, or as the system |
 | **Language** | Deutsch or English |
+| **Interfaces** | the key for [Onshape](#interfaces). Not in the web demo |
 | **AI support** | off until you switch it on; provider, key, model, limit. Not in the web demo |
 
 Everything from machine profile to laser crosshair belongs to the machine in use, see [Machine profile](Machine-profile). While connected, most of it is locked.
+
+## Probing
+
+**Float switch travel** is how far the torch presses onto the sheet until the switch triggers. **Test probing** moves down to the contact and back up, and sets nothing.
+
+**Ohmic sensing** uses the shield of the torch as a second contact. It is off as shipped and needs an ohmic ring and a second input on the controller (`toolsetter_pin` in `config.yaml`). If the shield finds no contact, on paint or rust for example, the height comes from the float switch. Jobs then run over the connection, not from the SD card. **It has never run on a machine yet.**
+
+If the float switch sticks while ohmic sensing is on, the torch stands 1.5 mm too high.
+
+## Interfaces
+
+> [!NOTE]
+> Newer than version 0.1.0-alpha.9. Until the next version it is only in the source code, not in the installer or the web demo.
+
+For [parts from Onshape](Draw#from-onshape) Kerf needs a key from your Onshape account, once:
+
+1. On cad.onshape.com open your account at the top right, then **My account** and **Developer**.
+2. Create one under **API keys**. Permission to read documents is enough.
+3. Paste both parts in Kerf. Onshape shows the secret one only once.
+
+Kerf keeps both in the Windows credential store, not in a file, shows only the last 4 characters and sends them only to cad.onshape.com. It never writes anything to Onshape. The page also shows how many requests this device made this year, and **Pictures** can be switched off to save some.
+
+**Remove** deletes the key from this device. It stays valid in Onshape until you delete it there.
 
 ## AI support
 
