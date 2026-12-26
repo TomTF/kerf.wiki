@@ -130,9 +130,6 @@ To cut text from an SVG, turn it into paths in your drawing program first, or wr
 
 ## 3D models
 
-> [!NOTE]
-> New in 0.1.0-alpha.10. The [web demo](Simulator-and-web-demo#web-demo) does not have it yet.
-
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-model-dark.png"><img alt="A model with three flat parts, a bent one and four 3D parts, three pieces ticked" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-model-light.png"></picture>
 
 **Open file** also takes **STEP** (`.step`, `.stp`), which Fusion, SolidWorks, Inventor, FreeCAD, Onshape and most other CAD programs can write. Each part of the model gets a tile. Tick what you want to cut and set the quantity.
@@ -155,9 +152,6 @@ In the Windows app, **From Onshape** fetches parts without a file. It needs a ke
 Kerf never asks Onshape by itself: a free account has 2,500 requests a year. A Part Studio takes 3 to 4, its sketches 1, each new picture at most 1. Assemblies and company addresses (`name.onshape.com`) do not work yet.
 
 ## Bent sheet laid flat
-
-> [!NOTE]
-> New in 0.1.0-alpha.10. The [web demo](Simulator-and-web-demo#web-demo) does not have it yet.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-bend-dark.png"><img alt="The flat pattern of a U profile with two bend lines, notches at the edge and the distances" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-bend-light.png"></picture>
 
