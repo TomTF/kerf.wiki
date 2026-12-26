@@ -131,7 +131,7 @@ To cut text from an SVG, turn it into paths in your drawing program first, or wr
 ## 3D models
 
 > [!NOTE]
-> Newer than version 0.1.0-alpha.9. Until the next version it is only in the source code, not in the installer or the web demo.
+> New in 0.1.0-alpha.10. The [web demo](Simulator-and-web-demo#web-demo) does not have it yet.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-model-dark.png"><img alt="A model with three flat parts, a bent one and four 3D parts, three pieces ticked" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-model-light.png"></picture>
 
@@ -157,7 +157,7 @@ Kerf never asks Onshape by itself: a free account has 2,500 requests a year. A P
 ## Bent sheet laid flat
 
 > [!NOTE]
-> Newer than version 0.1.0-alpha.9. Until the next version it is only in the source code, not in the installer or the web demo.
+> New in 0.1.0-alpha.10. The [web demo](Simulator-and-web-demo#web-demo) does not have it yet.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-bend-dark.png"><img alt="The flat pattern of a U profile with two bend lines, notches at the edge and the distances" src="https://raw.githubusercontent.com/wiki/TomTF/kerf/images/draw-bend-light.png"></picture>
 

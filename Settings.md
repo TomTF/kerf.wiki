@@ -28,9 +28,6 @@ If the float switch sticks while ohmic sensing is on, the torch stands 1.5 mm to
 
 ## Interfaces
 
-> [!NOTE]
-> Newer than version 0.1.0-alpha.9. Until the next version it is only in the source code, not in the installer or the web demo.
-
 For [parts from Onshape](Draw#from-onshape) Kerf needs a key from your Onshape account, once:
 
 1. On cad.onshape.com open your account at the top right, then **My account** and **Developer**.
